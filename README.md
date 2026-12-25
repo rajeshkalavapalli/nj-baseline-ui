@@ -1,1 +1,12 @@
-# Nj-baseline
+# Navajeevan Baseline Survey Web App (ileahawpin-ui)
+
+### V0.0.1
+
+ - Added project setup with React, Material UI and theme
+ - Added basic login page
+ - Added Plus Jakarta Sans font
+
+### V0.0.2
+
+ - Redesigned the left side of the login page with a dark panel, new heading and three pillars
+ - Removed unused Vite demo files
