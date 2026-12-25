@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import './App.css'
 import Typography from '@mui/material/Typography';
 import Login from './pages/Login';
 
