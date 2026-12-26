@@ -10,3 +10,8 @@
 
  - Redesigned the left side of the login page with a dark panel, new heading and three pillars
  - Removed unused Vite demo files
+
+### V0.0.4
+
+ - Redesigned the left side of the login page with a dark panel, new cards and right login details 
+ 
