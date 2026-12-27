@@ -1,4 +1,4 @@
-import { Typography, Button, Box, Divider, Container, TextField, InputAdornment, IconButton } from "@mui/material";
+import { Typography, Button, Box, TextField, InputAdornment, IconButton } from "@mui/material";
 import logo from '../assets/navajeevanlogo.png'
 import { alpha, darken, keyframes, lighten } from "@mui/material/styles";
 import Visibility from "@mui/icons-material/Visibility";
@@ -8,6 +8,12 @@ import SchoolOutlined from "@mui/icons-material/SchoolOutlined";
 import FavoriteBorder from "@mui/icons-material/FavoriteBorder";
 import BadgeOutlined from "@mui/icons-material/BadgeOutlined";
 import { useState } from "react";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import { useNavigate } from "react-router";
+
+
+
 
 const pillars = [
     { title: "Health", text: "Care for every family", icon: FavoriteBorder },
@@ -21,20 +27,37 @@ const slideUp = keyframes`
     from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: translateY(0); }
 `;
-
-
+// validation 
+const loginSchema = Yup.object({
+        userName:Yup.string().trim().required("please enter valid username"),
+        password:Yup.string().required("please enter valid password"),
+    }) 
 
 function Login() {
-   
+
     const [viewPassword, setViewPassword] = useState(false)
-    
-const handleViewPassword = () => {
+
+    const navigate = useNavigate();
+
+
+    const formik = useFormik({
+        initialValues: {
+            userName: "",
+            password: "",
+        },
+        validationSchema:loginSchema,
+        onSubmit: (values) => {
+            navigate("/home")
+        }
+    })
+
+    const handleViewPassword = () => {
         setViewPassword(!viewPassword)
-}
+    }
+
     
-    
-    
-    
+
+
     return (
         <div>
             <div>
@@ -99,40 +122,57 @@ const handleViewPassword = () => {
                                 Sign in to continue your work
                             </Typography>
 
-                            <Box sx={{
-                                display: "flex",
-                                flexDirection: "column",
-                                gap: 2,
-                                mt: 3,
-                            }}>
-                                <TextField label="user name">
+                            <Box component="form"
+                                onSubmit={formik.handleSubmit}
+                                sx={{
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    gap: 2,
+                                    mt: 3,
+
+                                }}>
+                                <TextField label="user name"
+                                    name="userName"
+                                    value={formik.values.userName}
+                                    onChange={formik.handleChange}
+                                    onBlur={formik.handleBlur}
+                                    error={formik.touched.userName && Boolean(formik.errors.userName)}
+                                    helperText={formik.touched.userName && formik.errors.userName}
+                                >
 
                                 </TextField>
                                 <TextField label="password"
-                                    type = { viewPassword ? "text" : "password"} 
+                                    type={viewPassword ? "text" : "password"}
+                                    name="password"
+                                    value={formik.values.password}
+                                    onChange={formik.handleChange}
+                                    onBlur={formik.handleBlur}
+                                    error={formik.touched.password && Boolean(formik.errors.password)}
+                                    helperText = {formik.touched.password && formik.errors.password}
                                     slotProps={{
                                         input: {
                                             endAdornment: (
                                                 <InputAdornment position="end">
-                                                    <IconButton edge='end' aria-label="show are hide password" 
-                                                    onClick={handleViewPassword}
+                                                    <IconButton edge='end' aria-label="show are hide password"
+                                                        onClick={handleViewPassword}
                                                     >
-                                                        {viewPassword ? <Visibility />: <VisibilityOff/>}
+                                                        {viewPassword ? <Visibility /> : <VisibilityOff />}
                                                     </IconButton>
                                                 </InputAdornment>
                                             )
                                         }
                                     }}
-                                    
+
                                 >
 
                                 </TextField>
+                                <Box sx={{ mt: 3 }}>
+                                    <Button variant="contained" fullWidth size="large" sx={{ mt: 1 }} type="submit">
+                                        Sign in
+                                    </Button>
+                                </Box>
                             </Box>
-                            <Box sx={{ mt: 3 }}>
-                                <Button variant="contained" fullWidth size="large" sx={{ mt: 1 }}>
-                                    Sign in
-                                </Button>
-                            </Box>
+
                         </Box>
                     </Box>
                 </div>
