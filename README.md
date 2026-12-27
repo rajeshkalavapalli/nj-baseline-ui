@@ -14,4 +14,8 @@
 ### V0.0.3
 
  - Redesigned the left side of the login page with a dark panel, new cards and right login details 
+
+### V0.0.4
+
+ - designed basic side bar  
  
