@@ -1,7 +1,7 @@
 {
   "name": "ileahawpin-ui",
   "private": true,
-  "version": "0.0.3",
+  "version": "0.0.4",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -15,8 +15,11 @@
     "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.6.0",
+    "formik": "^2.4.9",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.8",
+    "yup": "^1.7.1"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",
