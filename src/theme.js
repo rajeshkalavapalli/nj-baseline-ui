@@ -40,7 +40,11 @@ const theme = createTheme({
 
     divider: "#E5DBDF",
   },
-
+  components: {
+  MuiTextField: {
+    defaultProps: { fullWidth: true },
+  },
+},
   shape: {
     borderRadius: 9,
   },
@@ -49,6 +53,7 @@ const theme = createTheme({
   },
   typography: {
   fontFamily: '"Plus Jakarta Sans", sans-serif',
+  button: { textTransform: "none" },
 },
 });
 
