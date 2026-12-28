@@ -47,7 +47,7 @@ function Login() {
         },
         validationSchema:loginSchema,
         onSubmit: (values) => {
-            navigate("/home")
+            navigate("/Dashboard")
         }
     })
 
@@ -131,7 +131,7 @@ function Login() {
                                     mt: 3,
 
                                 }}>
-                                <TextField label="user name"
+                                <TextField size="medium" label="user name"
                                     name="userName"
                                     value={formik.values.userName}
                                     onChange={formik.handleChange}
@@ -141,7 +141,7 @@ function Login() {
                                 >
 
                                 </TextField>
-                                <TextField label="password"
+                                <TextField size="medium" label="password"
                                     type={viewPassword ? "text" : "password"}
                                     name="password"
                                     value={formik.values.password}
