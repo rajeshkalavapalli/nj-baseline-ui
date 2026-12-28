@@ -7,13 +7,16 @@ import CssBaseline from '@mui/material/CssBaseline'
 import "@fontsource/plus-jakarta-sans/400.css";
 import "@fontsource/plus-jakarta-sans/700.css";
 import { BrowserRouter } from "react-router";
+import SnackbarProvider from "./components/SnackbarProvider.jsx";
 
 createRoot(document.getElementById('root')).render(
   <ThemeProvider theme={theme}>
     <CssBaseline>
       <StrictMode>
     <BrowserRouter>
-      <App />
+      <SnackbarProvider>
+        <App />
+      </SnackbarProvider>
     </BrowserRouter>
   </StrictMode>
     </CssBaseline>
