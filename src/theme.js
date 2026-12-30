@@ -1,5 +1,5 @@
 
-import { createTheme } from "@mui/material/styles";
+import { alpha, createTheme } from "@mui/material/styles";
 
 const theme = createTheme({
   palette: {
@@ -65,6 +65,31 @@ const theme = createTheme({
     actions: {
       display: "flex", justifyContent: "flex-end", gap: 1.5, mt: { xs: 3, md: 5 },
       "& button": { px: 3, flex: { xs: 1, sm: "none" } },
+    },
+  },
+  // Our own styles for every list page. Use: sx={(theme) => theme.list.card}
+  list: {
+    // The white box around the title, filters and table
+    card: {
+      mt: 2.5, overflow: "hidden", bgcolor: "background.paper",
+      border: 1, borderColor: "divider", borderRadius: 2,
+      boxShadow: (theme) => `0 8px 28px ${alpha(theme.palette.primary.dark, 0.08)}`,
+    },
+    title: { fontWeight: 700, px: { xs: 2, sm: 3 }, pt: { xs: 2, sm: 2.5 } },
+    // Laptop: one line. Phone and tablet: the search box gets its own line on top
+    filters: {
+      display: "grid", alignItems: "center", gap: 1.5,
+      gridTemplateColumns: { xs: "1fr 1fr", sm: "1fr 1fr auto auto", lg: "160px 1fr 140px auto auto" },
+      px: { xs: 2, sm: 3 }, py: { xs: 2, sm: 2.5 },
+      "& .search": { gridColumn: { xs: "1 / -1", lg: "auto" }, order: { xs: -1, lg: 0 } },
+      "& > button": { height: 40, px: 2 },
+    },
+    table: {
+      "& th, & td": { px: 1.5, borderColor: "divider" },
+      "& th:first-of-type, & td:first-of-type": { pl: { xs: 2, sm: 3 } },
+      "& th": { py: 1.25, whiteSpace: "nowrap", fontSize: 13, fontWeight: 600, color: "text.secondary", bgcolor: "secondary.light", borderTop: 1, borderTopColor: "divider" },
+      "& td": { py: 1.5 },
+      "& tbody tr:last-of-type td": { borderBottom: 0 },
     },
   },
   shape: {

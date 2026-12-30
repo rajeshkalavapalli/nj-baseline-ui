@@ -22,3 +22,7 @@
  ### V0.0.5
 
  - designed villages dropdown for states and districts 
+
+  ### V0.0.6
+
+ - edit village new page with functionality created 
